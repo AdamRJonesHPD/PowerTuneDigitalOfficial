@@ -34,7 +34,7 @@ Quick1.TabView {
             id: tabrect
             color: styleData.selected ? "grey" : "lightgrey"
             border.color: "steelblue"
-            implicitWidth: tabView.width /12//Math.max(text.width + 4, 80)
+            implicitWidth: tabView.width /11//Math.max(text.width + 4, 80)
             implicitHeight: tabView.height /11
             radius: 2
             Text {
@@ -102,11 +102,6 @@ Quick1.TabView {
     Quick1.Tab {
         title: Translator.translate("Network", Dashboard.language) // Tab index 9
         source: "Settings/network.qml"
-    }
-
-    Quick1.Tab {
-        title: Translator.translate("CAN Switches", Dashboard.language)
-        source: "Settings/canswitches.qml"
     }
 
     Quick1.Tab{
