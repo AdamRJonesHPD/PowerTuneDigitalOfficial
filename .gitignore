@@ -6,3 +6,4 @@ appsettings.cpp.autosave
 *.autosave
 
 .idea/
+build/
