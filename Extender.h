@@ -35,6 +35,11 @@ public:
     ~Extender();
 
 
+    // Transmit a standard (11-bit) or extended (29-bit) frame on can0.
+    // Returns false if the bus isn't open or the frame couldn't be queued.
+    bool sendFrame(quint32 frameId, const QByteArray &payload, bool extendedId = false);
+    bool isCanConnected() const;
+
 public slots:
     void openCAN(const int &ExtenderBaseID,const int &RPMCANBaseID);
     void closeConnection();

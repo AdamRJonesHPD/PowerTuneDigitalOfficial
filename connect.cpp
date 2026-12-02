@@ -26,6 +26,7 @@
 #include "Apexi.h"
 #include "dashboard.h"
 #include "Extender.h"
+#include "canswitchpanel.h"
 #include "serialport.h"
 #include "appsettings.h"
 #include "gopro.h"
@@ -72,7 +73,8 @@ Connect::Connect(QObject *parent) :
     m_calculations(Q_NULLPTR),
     m_arduino(Q_NULLPTR),
     m_wifiscanner(Q_NULLPTR),
-    m_extender(Q_NULLPTR)
+    m_extender(Q_NULLPTR),
+    m_canSwitchPanel(Q_NULLPTR)
 
 {
 
@@ -90,6 +92,7 @@ Connect::Connect(QObject *parent) :
     m_arduino = new Arduino(m_dashBoard, this);
     m_wifiscanner = new WifiScanner(m_dashBoard, this);
     m_extender = new Extender(m_dashBoard, this);
+    m_canSwitchPanel = new CanSwitchPanel(m_extender, this);
    // m_wifiscanner = new WifScanner(this);
     QString mPath = "/";
     // DIRECTORIES
@@ -120,6 +123,7 @@ Connect::Connect(QObject *parent) :
     engine->rootContext()->setContextProperty("Apexi", m_apexi);
     engine->rootContext()->setContextProperty("Arduino", m_arduino);
     engine->rootContext()->setContextProperty("Wifiscanner", m_wifiscanner);
+    engine->rootContext()->setContextProperty("CanSwitches", m_canSwitchPanel);
     m_appSettings->readandApplySettings();
 }
 

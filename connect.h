@@ -43,6 +43,7 @@ class udpreceiver;
 class Arduino;
 class WifiScanner;
 class Extender;
+class CanSwitchPanel;
 
 class Connect : public QObject
 {
@@ -115,6 +116,7 @@ private:
     Arduino *m_arduino;
     WifiScanner *m_wifiscanner;
     Extender *m_extender;
+    CanSwitchPanel *m_canSwitchPanel;
 
 
 

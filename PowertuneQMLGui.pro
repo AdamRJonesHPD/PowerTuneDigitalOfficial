@@ -17,6 +17,7 @@ static {
 
 SOURCES += main.cpp \
     Extender.cpp \
+    canswitchpanel.cpp \
     dashboard.cpp \
     downloadmanager.cpp \
     iomapdata.cpp \
@@ -48,6 +49,7 @@ include(deployment.pri)
 
 HEADERS += \
     Extender.h \
+    canswitchpanel.h \
     dashboard.h \
     downloadmanager.h \
     iomapdata.h \

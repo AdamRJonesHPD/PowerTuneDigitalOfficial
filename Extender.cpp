@@ -31,12 +31,14 @@ int frequencymask = 127;
 
 Extender::Extender(QObject *parent)
     : QObject(parent)
+    , m_canDevice(Q_NULLPTR)
     , m_dashboard(Q_NULLPTR)
 
 {
 }
 Extender::Extender(DashBoard *dashboard, QObject *parent)
     : QObject(parent)
+    , m_canDevice(Q_NULLPTR)
     , m_dashboard(dashboard)
 {
 }
@@ -56,6 +58,15 @@ void Extender::openCAN(const int &ExtenderBaseID,const int &RPMCANBaseID)
     adress5 = RPMCANBaseID + 1;
     if (QCanBus::instance()->plugins().contains(QStringLiteral("socketcan")))
     {
+        // openCAN() runs on every Connect press; drop any device left over from
+        // a previous connection so frames aren't read (or sent) twice.
+        if (m_canDevice) {
+            m_canDevice->disconnect(this);
+            m_canDevice->disconnectDevice();
+            m_canDevice->deleteLater();
+            m_canDevice = Q_NULLPTR;
+        }
+
         QString errorString;
         m_canDevice = QCanBus::instance()->createDevice(QStringLiteral("socketcan"),
                                                                        QStringLiteral("can0"),&errorString);
@@ -80,11 +91,30 @@ void Extender::openCAN(const int &ExtenderBaseID,const int &RPMCANBaseID)
 
 void Extender::closeConnection()
 {
+    if (!m_canDevice)
+        return;
     disconnect(m_canDevice,SIGNAL(framesReceived()),this,SLOT(readyToRead()));
-    if (m_canDevice)
     m_canDevice->disconnectDevice();
 
 
+}
+
+bool Extender::isCanConnected() const
+{
+    return m_canDevice && m_canDevice->state() == QCanBusDevice::ConnectedState;
+}
+
+bool Extender::sendFrame(quint32 frameId, const QByteArray &payload, bool extendedId)
+{
+    if (!isCanConnected())
+        return false;
+
+    QCanBusFrame frame(frameId, payload);
+    frame.setExtendedFrameFormat(extendedId);
+    if (!frame.isValid())
+        return false;
+
+    return m_canDevice->writeFrame(frame);
 }
 
 
