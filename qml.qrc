@@ -126,6 +126,7 @@
         <file>Settings/CanMonitor.qml</file>
         <file>Gauges/SwitchPanel.qml</file>
         <file>Gauges/SwitchColorCombo.qml</file>
+        <file>Settings/canswitches.qml</file>
         <file>Translator.js</file>
         <file>graphics/Flags/de.png</file>
         <file>graphics/Flags/es.png</file>
